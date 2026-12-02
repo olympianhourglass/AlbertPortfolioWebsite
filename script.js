@@ -53,7 +53,7 @@ function applyHash() {
       window.dispatchEvent(new Event("resize"));
       if (target) {
         target.scrollIntoView({ behavior: "auto", block: "start" });
-      } else {
+      } else if (!targetId) {
         window.scrollTo(0, 0);
       }
     });

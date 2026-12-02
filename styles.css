@@ -130,7 +130,7 @@ body {
   left: 0;
   right: 0;
   z-index: 50;
-  padding: clamp(1.25rem, 9vh, 7.75rem) 1.5rem 0;
+  padding: 1.25rem 1.5rem 0;
   background: none;
   border: none;
   pointer-events: none;
@@ -157,10 +157,10 @@ body {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(1.75rem, 4.2vw, 5rem);
+  gap: clamp(1rem, 1.6vw, 1.75rem);
   list-style: none;
-  height: 102px;
-  padding: 0 clamp(1.5rem, 3vw, 3.625rem);
+  height: 40px;
+  padding: 0 1.15rem;
   background: #121212;
   border-radius: 100px;
   backdrop-filter: blur(40px);
@@ -171,7 +171,7 @@ body {
   color: #fff;
   text-decoration: none;
   font-weight: 300;
-  font-size: 1.5rem;
+  font-size: 0.9rem;
   line-height: 1;
   white-space: nowrap;
   transition: opacity 0.2s ease;
@@ -267,7 +267,7 @@ body {
 .section {
   padding: 4rem 1.5rem;
   border-top: 1px solid var(--border);
-  scroll-margin-top: calc(clamp(1.25rem, 9vh, 7.75rem) + 102px + 1.25rem);
+  scroll-margin-top: 5.5rem;
 }
 
 .section-title {
@@ -560,7 +560,7 @@ body {
 
   .nav {
     justify-content: space-between;
-    height: 64px;
+    height: 48px;
     padding: 0 1.5rem;
     pointer-events: auto;
   }
@@ -585,7 +585,7 @@ body {
 
   .nav-links {
     position: absolute;
-    top: 64px;
+    top: 48px;
     left: 0;
     right: 0;
     height: auto;
