@@ -29,7 +29,7 @@ function setView(name, id) {
   if (viewExperiments) viewExperiments.hidden = !experiments;
   document.body.dataset.view = name;
 
-  const current = experiments ? "experiments" : id;
+  const current = experiments ? "experiments" : (id || "home");
   document.querySelectorAll(".nav-links a").forEach((link) => {
     const href = (link.getAttribute("href") || "").slice(1);
     const on = href === current;

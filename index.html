@@ -3,23 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Albert — product designer. Strategy, systems, and craft." />
-  <title>Albert — Product Design</title>
+  <meta name="description" content="Albert Yu — founding design engineer." />
+  <title>Albert — Founding Design Engineer</title>
   <link rel="preload" href="fonts/NeueHaasDisplay-Mediu.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/rocGroteskMediumWide.otf" as="font" type="font/otf" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=19" />
+  <link rel="stylesheet" href="styles.css?v=22" />
 </head>
 <body>
   <header class="site-header">
-    <nav class="nav container">
+    <nav class="nav" aria-label="Primary">
       <a href="#home" class="brand" data-view="portfolio">Albert</a>
       <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
       <ul class="nav-links">
-        <li><a href="#about" data-view="portfolio">About</a></li>
-        <li><a href="#projects" data-view="portfolio">Work</a></li>
-        <li><a href="#experiments" data-view="experiments">Experiments</a></li>
+        <li><a href="#home" data-view="portfolio">Main</a></li>
+        <li><a href="#about" data-view="portfolio">Bio</a></li>
+        <li><a href="#projects" data-view="portfolio">Gallery</a></li>
+        <li><a href="#experiments" data-view="experiments">Adventure</a></li>
         <li><a href="#contact" data-view="portfolio">Contact</a></li>
       </ul>
     </nav>
@@ -28,16 +29,8 @@
   <main>
     <div id="view-portfolio" class="site-view is-active">
     <!-- Hero -->
-    <section id="home" class="hero container">
-      <p class="eyebrow">Hello, I'm</p>
-      <h1 class="hero-title">Albert</h1>
-      <p class="hero-subtitle">
-        Product designer. I take work from the problem to the pixel.
-      </p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn btn-primary">View selected work</a>
-        <a href="#contact" class="btn btn-ghost">Get in touch</a>
-      </div>
+    <section id="home" class="hero">
+      <h1 class="hero-title">Founding Design Engineer</h1>
     </section>
 
     <!-- About -->
@@ -228,7 +221,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=18"></script>
+  <script src="script.js?v=19"></script>
   <script type="importmap">
     {
       "imports": {

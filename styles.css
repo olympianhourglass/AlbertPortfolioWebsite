@@ -123,59 +123,62 @@ body {
   padding: 0 1.5rem;
 }
 
-/* Header / Nav */
+/* Header / Nav — centered pill, sitting on the page */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 50;
-  background: rgba(0, 0, 0, 0.8);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border);
+  padding: clamp(1.25rem, 9vh, 7.75rem) 1.5rem 0;
+  background: none;
+  border: none;
+  pointer-events: none;
 }
 
 .nav {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  height: 64px;
-}
-
-.nav.container {
-  max-width: none;
-  padding: 0 40px;
-}
-
-@media (max-width: 640px) {
-  .nav.container {
-    padding: 0 1.5rem;
-  }
+  justify-content: center;
+  pointer-events: none;
 }
 
 .brand {
-  font-weight: 500;
+  display: none;
+  font-weight: 400;
   font-size: 1.25rem;
   color: var(--text);
   text-decoration: none;
   letter-spacing: -0.02em;
+  pointer-events: auto;
 }
 
 .nav-links {
   display: flex;
-  gap: 2rem;
+  align-items: center;
+  gap: clamp(1.75rem, 4.2vw, 5rem);
   list-style: none;
+  height: 102px;
+  padding: 0 clamp(1.5rem, 3vw, 3.625rem);
+  background: #121212;
+  border-radius: 100px;
+  backdrop-filter: blur(40px);
+  pointer-events: auto;
 }
 
 .nav-links a {
-  color: var(--text-muted);
+  color: #fff;
   text-decoration: none;
-  font-weight: 500;
-  font-size: 0.95rem;
-  transition: color 0.2s ease;
+  font-weight: 300;
+  font-size: 1.5rem;
+  line-height: 1;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
 }
 
-.nav-links a:hover,
-.nav-links a.is-current {
-  color: var(--text);
+.nav-links a:hover {
+  opacity: 0.62;
 }
 
 .site-view:not(.is-active) {
@@ -214,38 +217,18 @@ body {
 
 /* Hero */
 .hero {
-  padding: 6rem 1.5rem 5rem;
-  text-align: center;
-}
-
-.eyebrow {
-  color: var(--accent);
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  font-size: 0.95rem;
-  margin-bottom: 0.75rem;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 8rem 64px 6rem;
+  text-align: left;
 }
 
 .hero-title {
-  font-size: clamp(2.75rem, 8vw, 4.5rem);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-}
-
-.hero-subtitle {
-  color: var(--text-muted);
-  font-size: clamp(1.05rem, 2.5vw, 1.3rem);
-  max-width: 36rem;
-  margin: 1.25rem auto 0;
-}
-
-.hero-actions {
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
-  margin-top: 2.25rem;
-  flex-wrap: wrap;
+  font-size: clamp(2.75rem, 4.2vw, 5rem);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.12;
 }
 
 /* Buttons */
@@ -284,6 +267,7 @@ body {
 .section {
   padding: 4rem 1.5rem;
   border-top: 1px solid var(--border);
+  scroll-margin-top: calc(clamp(1.25rem, 9vh, 7.75rem) + 102px + 1.25rem);
 }
 
 .section-title {
@@ -422,8 +406,8 @@ body {
 
 .hud-stage {
   position: sticky;
-  top: 64px;
-  height: calc(100vh - 64px);
+  top: 0;
+  height: 100vh;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -561,9 +545,42 @@ body {
 }
 
 /* Responsive */
-@media (max-width: 640px) {
+@media (max-width: 860px) {
+  .section {
+    scroll-margin-top: 80px;
+  }
+
+  .site-header {
+    padding: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    pointer-events: auto;
+  }
+
+  .nav {
+    justify-content: space-between;
+    height: 64px;
+    padding: 0 1.5rem;
+    pointer-events: auto;
+  }
+
+  .brand {
+    display: block;
+  }
+
   .nav-toggle {
     display: flex;
+  }
+
+  .hero {
+    align-items: flex-end;
+    min-height: 100vh;
+    padding: 6rem 1.5rem 4.5rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.5rem, 12vw, 3.5rem);
   }
 
   .nav-links {
@@ -571,18 +588,26 @@ body {
     top: 64px;
     left: 0;
     right: 0;
+    height: auto;
     background: var(--bg-elevated);
     flex-direction: column;
+    align-items: flex-start;
     gap: 0;
     padding: 0.5rem 0;
+    border-radius: 0;
     border-bottom: 1px solid var(--border);
+    backdrop-filter: none;
     max-height: 0;
     overflow: hidden;
     transition: max-height 0.3s ease;
   }
 
   .nav-links.open {
-    max-height: 300px;
+    max-height: 420px;
+  }
+
+  .nav-links a {
+    font-size: 1.125rem;
   }
 
   .nav-links li {
