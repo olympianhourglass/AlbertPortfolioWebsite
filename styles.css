@@ -181,7 +181,7 @@ body {
 
 .nav-links a:hover {
   opacity: 0.88;
-  transform: scale(1.03);
+  transform: scale(0.97);
 }
 
 .site-view:not(.is-active) {
