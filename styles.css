@@ -174,11 +174,14 @@ body {
   font-size: 0.9rem;
   line-height: 1;
   white-space: nowrap;
-  transition: opacity 0.2s ease;
+  display: inline-block;
+  transform-origin: center;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .nav-links a:hover {
-  opacity: 0.62;
+  opacity: 0.88;
+  transform: scale(1.03);
 }
 
 .site-view:not(.is-active) {
